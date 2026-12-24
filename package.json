@@ -12,7 +12,7 @@
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "build": "pnpm -r build",
+    "build": "pnpm --filter @opendeepreview/core build && pnpm --filter @opendeepreview/web build && pnpm --filter @opendeepreview/proxy build",
     "test:e2e": "pnpm --filter @opendeepreview/web test:e2e",
     "eval": "pnpm --filter @opendeepreview/eval eval",
     "dev:web": "pnpm --filter @opendeepreview/web dev",
