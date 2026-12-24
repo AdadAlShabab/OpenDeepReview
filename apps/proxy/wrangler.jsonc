@@ -1,9 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "opendeepreview-proxy",
+  "name": "opendeepreview",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-23",
   "compatibility_flags": ["nodejs_compat"],
+"assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/proxy/*"]
+  },
   "observability": {
     "enabled": true,
     "logs": {

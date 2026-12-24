@@ -1,0 +1,4 @@
+# Exclude oversized ONNX Runtime asyncify WASM (> Cloudflare's 25 MiB per-file static asset limit).
+# Default search mode (bm25-only) and BYOK embeddings do not require this file.
+# For local-transformers WASM in production, host this file on R2 or a CDN and configure wasmPaths.
+assets/ort-wasm-simd-threaded.asyncify-*.wasm
