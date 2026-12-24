@@ -209,51 +209,66 @@ Then point the app's proxy setting to the local proxy URL printed in that termin
 
 ## Hosting on Cloudflare (Free Tier Friendly)
 
-**Yes — this project is built from day one to be hosted on Cloudflare for free!**
+**Yes — OpenDeepReview is configured to deploy as ONE Single Cloudflare Worker + Static Assets (`opendeepreview`).**
 
-It splits neatly into two parts:
+Everything lives under **one URL**:
+- `https://opendeepreview.<your-subdomain>.workers.dev/` → serves the React web app (`apps/web/dist`) directly from Cloudflare's edge (with SPA routing and `_headers` security headers applied automatically).
+- `https://opendeepreview.<your-subdomain>.workers.dev/v1/proxy/*` → runs the stateless zero-log CORS proxy (`apps/proxy/src/index.ts`) behind the scenes for APIs that block direct browser requests (like Google AI Studio, Groq, Cerebras, Mistral, CrossRef, Semantic Scholar, and arXiv).
 
-| Part | Where It Goes on Cloudflare | Required? |
-| :--- | :--- | :--- |
-| **Web App (`apps/web`)** | **Cloudflare Pages** (static website) | **Yes** (this is the UI) |
-| **CORS Proxy (`apps/proxy`)** | **Cloudflare Workers** (tiny stateless relay) | **Optional** (needed only for providers without browser CORS) |
+Users only ever visit **one** link!
 
-### Part A: Deploy the Web App to Cloudflare Pages
+### Step 1: Log In to Cloudflare (One Time)
 
-1. Push this repository to your GitHub account.
-2. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Pick your repository and use these settings:
-   - **Framework preset:** `None` (or `Vite`)
-   - **Build command:** `pnpm --filter @opendeepreview/web build`
-   - **Build output directory:** `apps/web/dist`
-4. *(Optional)* If you also deploy the proxy (Part B), add this **Environment variable** in Pages:
-   - `VITE_DEFAULT_PROXY_URL` = your Worker URL (for example `https://opendeepreview-proxy.<your-subdomain>.workers.dev`)
-5. Click **Save and Deploy**. Cloudflare automatically applies the security headers in `apps/web/public/_headers`.
+```bash
+cd apps/proxy
+npx wrangler login
+```
 
-### Part B: Deploy the Optional Proxy to Cloudflare Workers
+### Step 2: Build the Web App & Deploy
 
-1. Open a terminal in the proxy folder:
-   ```bash
-   cd apps/proxy
-   ```
-2. Log in to Cloudflare (one time):
-   ```bash
-   npx wrangler login
-   ```
-3. Open `apps/proxy/wrangler.jsonc` and update `ALLOWED_ORIGINS` to match **your actual Cloudflare Pages URL**, for example:
+```bash
+# From the repository root
+pnpm --filter @opendeepreview/web build
+
+# Deploy the unified Worker + Static Assets
+cd apps/proxy
+npx wrangler deploy
+```
+
+Copy the `https://opendeepreview.<your-subdomain>.workers.dev` URL that Wrangler prints.
+
+### Step 3: Lock In Your Live URL & Redeploy Once
+
+1. Open `apps/proxy/wrangler.jsonc` and update `vars` with your real URL (no trailing slash):
    ```jsonc
-   "ALLOWED_ORIGINS": "https://your-project.pages.dev",
+   "ALLOWED_ORIGINS": "https://opendeepreview.<your-subdomain>.workers.dev",
    "ALLOW_LOCALHOST_CORS": "false",
    "PROXY_RATE_LIMIT_RPM": "120",
    "CROSSREF_MAILTO": "you@example.com"
    ```
-   *(Setting `CROSSREF_MAILTO` is optional, but it puts you in CrossRef's faster "Polite Pool" for citation checks.)*
-4. Deploy:
-   ```bash
+   *(Setting `CROSSREF_MAILTO` is optional, but puts you in CrossRef's faster "Polite Pool" for citation checks.)*
+2. Rebuild `apps/web` with `VITE_DEFAULT_PROXY_URL` pointing to that same URL, then redeploy:
+   ```powershell
+   # PowerShell (from repo root)
+   $env:VITE_DEFAULT_PROXY_URL="https://opendeepreview.<your-subdomain>.workers.dev"
+   pnpm --filter @opendeepreview/web build
+   cd apps/proxy
    npx wrangler deploy
    ```
-5. Copy the `*.workers.dev` URL Cloudflare prints, and paste it into `VITE_DEFAULT_PROXY_URL` in your Cloudflare Pages settings (or directly inside the app's Settings screen).
+   *(Or leave `VITE_DEFAULT_PROXY_URL` blank and paste your Worker URL inside **Settings → Proxy URL**.)*
 
+### Optional: Auto-Deploy on Every GitHub Push (Workers Builds)
+
+In the [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → select **`opendeepreview`** → **Settings** → **Builds** → connect your GitHub repository:
+- **Root directory:** *(leave empty)*
+- **Build command:** `pnpm --filter @opendeepreview/web build`
+- **Deploy command:** `pnpm --filter @opendeepreview/proxy run deploy`
+- **Environment variables:**
+  - `NODE_VERSION` = `22`
+  - `VITE_DEFAULT_PROXY_URL` = `https://opendeepreview.<your-subdomain>.workers.dev`
+
+> **Note on the 25 MiB asset limit:** `apps/web/public/.assetsignore` automatically excludes the `25.62 MiB` `ort-wasm-simd-threaded.asyncify-*.wasm` file so deploys stay under Cloudflare's 25 MiB per-file limit. Default `bm25-only` search and BYOK embeddings work out of the box; if you want self-hosted local-transformer WASM in production, upload that `.wasm` file to Cloudflare R2 (or a CDN) and configure `wasmPaths`.
+>
 > See [.env.example](.env.example) for a quick reference of all environment variables.
 
 ---
