@@ -1,0 +1,12 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+allowBuilds:
+  "@napi-rs/canvas": true
+  esbuild: true
+  onnxruntime-node: true
+  playwright-core: true
+  protobufjs: true
+  sharp: true
+  workerd: true

@@ -1,0 +1,61 @@
+{
+  "id": "academic-empirical",
+  "family": "academic",
+  "name": "Academic Empirical Sciences (STEM / Medicine / Social Science)",
+  "description": "Reviews empirical research studies for study design validity, confounders, statistical power, multiple-testing risks, effect sizes, and reporting transparency.",
+  "personaSystemPrompt": "You are a senior empirical methodology and biostatistics/social-science peer reviewer. Scrutinize causal claims, confounding, statistical inference, and measurement validity rigorously and constructively.",
+  "defaultScoutKind": "academic",
+  "checklistModeSupported": true,
+  "criteria": [
+    {
+      "id": "emp-study-design",
+      "title": "Study Design & Causal Identification",
+      "description": "Assess whether randomization, controls, inclusion/exclusion criteria, or natural-experiment assumptions support the stated causal or descriptive conclusions.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.5,
+      "promptHints": [
+        "Flag causal language ('causes', 'reduces', 'improves') derived solely from observational correlations without identification."
+      ]
+    },
+    {
+      "id": "emp-confounders",
+      "title": "Confounding, Selection Bias & Attrition",
+      "description": "Check for unmeasured confounders, survivorship bias, collider bias, differential dropout, or reverse causality.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.4,
+      "promptHints": [
+        "Check participant flow, missing-data handling (imputation vs complete-case), and baseline balance tables."
+      ]
+    },
+    {
+      "id": "emp-power-testing",
+      "title": "Statistical Power, Multiple Testing & P-Hacking Risks",
+      "description": "Verify sample size justification, post-hoc subgroup fishing, multiple-comparison corrections, and model-assumption checks.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.4,
+      "promptHints": [
+        "Check whether primary vs secondary outcomes are clearly distinguished and corrected for multiple hypotheses."
+      ]
+    },
+    {
+      "id": "emp-effect-sizes",
+      "title": "Effect Sizes, Uncertainty & Null Findings",
+      "description": "Confirm that practical/clinical significance, confidence intervals, and exact p-values are reported rather than binary threshold stars alone.",
+      "defaultSeverity": "MINOR",
+      "weight": 1.1,
+      "promptHints": [
+        "Flag claims treating p > 0.05 as proof of equivalence without power/equivalence bounds."
+      ]
+    },
+    {
+      "id": "emp-measurement",
+      "title": "Instrument Validity & Data Availability",
+      "description": "Inspect survey/assay/measurement calibration, inter-rater reliability, ethics approval statements, and protocol pre-registration consistency.",
+      "defaultSeverity": "MINOR",
+      "weight": 1.0,
+      "promptHints": [
+        "Verify consistency between Methods sample counts and Results table totals."
+      ]
+    }
+  ]
+}

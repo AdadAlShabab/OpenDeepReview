@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opendeepreview-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "",
+    "ALLOW_LOCALHOST_CORS": "true",
+    "PROXY_RATE_LIMIT_RPM": "120",
+    "CROSSREF_MAILTO": ""
+  }
+}

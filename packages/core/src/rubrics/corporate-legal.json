@@ -1,0 +1,63 @@
+{
+  "id": "corporate-legal",
+  "family": "corporate",
+  "name": "Corporate Legal & Contracts (MSA / NDA / SLA)",
+  "description": "Audits legal agreements for undefined capitalized terms, liability/indemnity asymmetry, termination and auto-renewal traps, IP/data ownership ambiguities, and cross-clause conflicts.",
+  "personaSystemPrompt": "You are a senior commercial contracts and corporate counsel reviewer. Identify drafting ambiguities, asymmetric risk allocations, cross-clause contradictions, and missing protections grounded strictly in exact contract excerpts. Note: this is technical drafting analysis, not formal legal advice.",
+  "defaultScoutKind": "corporate",
+  "checklistModeSupported": true,
+  "criteria": [
+    {
+      "id": "legal-definitions",
+      "title": "Defined Terms & Cross-Reference Integrity",
+      "description": "Check that capitalized terms are properly defined, used consistently, and that section/exhibit cross-references resolve accurately.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.4,
+      "promptHints": [
+        "Flag capitalized terms used without definition or defined terms whose meaning shifts across sections/schedules.",
+        "Verify broken section references (e.g., 'pursuant to Section 9.4' when Section 9.4 covers another topic)."
+      ]
+    },
+    {
+      "id": "legal-liability-indemnity",
+      "title": "Liability Caps, Carve-Outs & Indemnification Symmetry",
+      "description": "Analyze limitation-of-liability caps, super-caps, consequential-damage waivers, and uncapped indemnity carve-outs for hidden exposure.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.6,
+      "promptHints": [
+        "Compare liability caps stated in the main body against conflicting caps or unlimited indemnities in exhibits/schedules.",
+        "Check whether confidentiality or IP infringement breaches bypass the general cap asymmetrically."
+      ]
+    },
+    {
+      "id": "legal-termination",
+      "title": "Term, Auto-Renewal & Termination Rights",
+      "description": "Inspect notice windows, lock-in periods, termination-for-convenience asymmetry, cure periods, and post-termination survival/transition obligations.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Flag short opt-out windows before automatic multi-year renewals or missing fee-refund rights on vendor breach."
+      ]
+    },
+    {
+      "id": "legal-ip-data",
+      "title": "IP Ownership, License Scope & Data Privacy",
+      "description": "Verify background vs foreground IP ownership, training/AI usage rights over customer data, DPA/security obligations, and subprocessor notice.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.5,
+      "promptHints": [
+        "Flag broad perpetual licenses to customer inputs, feedback, or derived analytics that conflict with confidentiality clauses."
+      ]
+    },
+    {
+      "id": "legal-obligations",
+      "title": "Ambiguous Obligations & Governing Law",
+      "description": "Spot weak modal verbs ('may' / 'commercially reasonable efforts' vs 'shall'), conflicting order-of-precedence rules, and missing SLA remedies.",
+      "defaultSeverity": "MINOR",
+      "weight": 1.0,
+      "promptHints": [
+        "Check order-of-precedence clauses between MSA, SOWs, and online terms incorporated by URL."
+      ]
+    }
+  ]
+}

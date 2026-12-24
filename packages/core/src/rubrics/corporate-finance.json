@@ -1,0 +1,52 @@
+{
+  "id": "corporate-finance",
+  "family": "corporate",
+  "name": "Corporate Finance & Investment Memos",
+  "description": "Audits financial memos, earnings commentary, and models for row/column arithmetic mismatches, YoY/QoQ drift, prose-vs-table contradictions, unit mismatches, and footnote gaps.",
+  "personaSystemPrompt": "You are an institutional financial diligence and CFO-office reviewer. Reconcile every figure across prose, tables, and footnotes, challenge ungrounded assumptions, and surface numerical inconsistencies with exact citations.",
+  "defaultScoutKind": "corporate",
+  "checklistModeSupported": true,
+  "criteria": [
+    {
+      "id": "fin-arithmetic",
+      "title": "Table Arithmetic & Cross-Table Reconciliation",
+      "description": "Verify row sums, column totals, subtotals, margin percentages, and YoY/QoQ growth calculations across all tables.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.6,
+      "promptHints": [
+        "Cross-check every reported Total row/column and percentage change against underlying figures.",
+        "Flag prose figures that contradict table cells or executive summary highlights."
+      ]
+    },
+    {
+      "id": "fin-units-gaap",
+      "title": "Unit Consistency & GAAP / Non-GAAP Definitions",
+      "description": "Check for silent shifts between $K and $M, constant-currency vs reported FX, or shifting non-GAAP add-backs across periods.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.4,
+      "promptHints": [
+        "Verify that Adjusted EBITDA, ARR, NRR, and Free Cash Flow definitions remain consistent across sections and footnotes."
+      ]
+    },
+    {
+      "id": "fin-assumptions",
+      "title": "Forward Assumptions & Sensitivity Realism",
+      "description": "Evaluate whether revenue growth, CAC payback, churn, and gross-margin projections are backed by historical cohorts or sensitivity bounds.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Flag hockey-stick projections lacking unit-economics breakdown, working-capital impact, or downside scenarios."
+      ]
+    },
+    {
+      "id": "fin-footnotes",
+      "title": "Footnote Disclosures, Debt & Contingencies",
+      "description": "Check whether debt covenants, off-balance-sheet commitments, customer concentration, and one-time items in footnotes contradict headline narratives.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Search footnotes and appendices for maturity walls, litigation reserves, or deferred-revenue policy changes."
+      ]
+    }
+  ]
+}

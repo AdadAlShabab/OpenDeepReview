@@ -1,0 +1,21 @@
+{
+  "name": "open-deep-review",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first academic and corporate document review platform powered by multi-provider BYOK keys.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "test:e2e": "pnpm --filter @opendeepreview/web test:e2e",
+    "eval": "pnpm --filter @opendeepreview/eval eval",
+    "dev:web": "pnpm --filter @opendeepreview/web dev",
+    "dev:proxy": "pnpm --filter @opendeepreview/proxy dev"
+  }
+}

@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1353 >>
+stream
+BT /F1 15 Tf 95 750 Td (Convergence Bounds for Non-Convex Sparse Optimization) Tj ET
+BT /F1 10 Tf 70 726 Td (Abstract: We analyze stochastic gradient descent on non-convex sparse manifolds [1, 2, 3, 4].) Tj ET
+BT /F1 11 Tf 42 685 Td (1. Introduction and Claim) Tj ET
+BT /F1 9.5 Tf 42 668 Td (Prior work [1] studies attention scaling.) Tj ET
+BT /F1 9.5 Tf 42 652 Td (Overstated Claim: We prove matching tight) Tj ET
+BT /F1 9.5 Tf 42 638 Td (lower bounds for all non-convex losses.) Tj ET
+BT /F1 10 Tf 42 612 Td (Lemma 1 \(Uniform Continuity\)) Tj ET
+BT /F1 9.5 Tf 42 596 Td (For all x there exists delta > 0 such that) Tj ET
+BT /F1 9.5 Tf 42 582 Td (|x-y| < delta implies |f\(x\)-f\(y\)| < eps.) Tj ET
+BT /F1 9.5 Tf 42 566 Td (Proof treats delta as depending on x [2].) Tj ET
+BT /F1 11 Tf 322 685 Td (2. Main Convergence Theorems) Tj ET
+BT /F1 10 Tf 322 668 Td (Theorem 2 \(Contraction Rate\)) Tj ET
+BT /F1 9.5 Tf 322 652 Td (Error satisfies E_k <= C / \(1 - rho\)) Tj ET
+BT /F1 9.5 Tf 322 638 Td (for all contraction factors rho in [0, 1].) Tj ET
+BT /F1 10 Tf 322 612 Td (Theorem 3 \(Dimension-Free Bound\)) Tj ET
+BT /F1 9.5 Tf 322 596 Td (SGD achieves O\(1/sqrt\(T\)\) independent of d.) Tj ET
+BT /F1 9.5 Tf 322 582 Td (Step 4 uses a covering net of size 2^d [3, 4].) Tj ET
+BT /F1 9.5 Tf 322 566 Td (This exponential constant is hidden in O\(\).) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 551 >>
+stream
+BT /F1 12 Tf 45 730 Td (References) Tj ET
+BT /F1 9.5 Tf 45 702 Td ([1] Ashish Vaswani and Noam Shazeer. "Attention Is All You Need." NeurIPS, 2017. doi:10.5555/3295222.3295349) Tj ET
+BT /F1 9.5 Tf 45 680 Td ([2] Q. Phantom. "Universal Spectral Bounds for Quantum Transformers." ICML, 2025.) Tj ET
+BT /F1 9.5 Tf 45 658 Td ([3] Jane Doe and John Smith. "Deep Residual Learning for Image Recognition." ICML, 2016.) Tj ET
+BT /F1 9.5 Tf 45 636 Td ([4] Alice Researcher. "Sparse Autoencoders for Mechanistic Interpretability." arXiv:2401.01234, 2024.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001596 00000 n 
+0000001722 00000 n 
+0000002324 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2450
+%%EOF

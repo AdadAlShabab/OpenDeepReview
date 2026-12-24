@@ -1,0 +1,71 @@
+{
+  "name": "@opendeepreview/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./schemas": {
+      "types": "./src/schemas/index.ts",
+      "default": "./src/schemas/index.ts"
+    },
+    "./rubrics": {
+      "types": "./src/rubrics/index.ts",
+      "default": "./src/rubrics/index.ts"
+    },
+    "./providers": {
+      "types": "./src/providers/index.ts",
+      "default": "./src/providers/index.ts"
+    },
+    "./ingest": {
+      "types": "./src/ingest/index.ts",
+      "default": "./src/ingest/index.ts"
+    },
+    "./rag": {
+      "types": "./src/rag/index.ts",
+      "default": "./src/rag/index.ts"
+    },
+    "./rlm": {
+      "types": "./src/rlm/index.ts",
+      "default": "./src/rlm/index.ts"
+    },
+    "./citations": {
+      "types": "./src/citations/index.ts",
+      "default": "./src/citations/index.ts"
+    },
+    "./pipeline": {
+      "types": "./src/pipeline/index.ts",
+      "default": "./src/pipeline/index.ts"
+    },
+    "./diff": {
+      "types": "./src/diff/index.ts",
+      "default": "./src/diff/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": ">=3.8.0",
+    "@orama/orama": "^3.0.0",
+    "fast-xml-parser": "^5.0.0",
+    "htmlparser2": ">=10.0.0",
+    "jszip": "^3.10.1",
+    "linkedom": "^0.18.0",
+    "mammoth": "^1.8.0",
+    "pdfjs-dist": "^5.0.0",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/turndown": "^5.0.5",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.0"
+  }
+}

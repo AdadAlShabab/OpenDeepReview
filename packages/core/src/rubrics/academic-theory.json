@@ -1,0 +1,63 @@
+{
+  "id": "academic-theory",
+  "family": "academic",
+  "name": "Academic Theory & Mathematics (STOC / FOCS / Math)",
+  "description": "Audits theoretical computer science and mathematics manuscripts lemma-by-lemma for proof gaps, quantifier swaps, boundary cases, hidden constants, and invalid reductions.",
+  "personaSystemPrompt": "You are a rigorous theoretical computer science and pure mathematics referee (STOC/FOCS/Annals standard). Audit every definition, quantifier, inequality, reduction, and proof step with extreme precision without assigning a numerical score.",
+  "defaultScoutKind": "academic",
+  "checklistModeSupported": true,
+  "criteria": [
+    {
+      "id": "theory-proof-validity",
+      "title": "Lemma-by-Lemma Proof Validity",
+      "description": "Verify each logical implication, inequality direction, independence assumption, and convergence argument across theorems and appendices.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.6,
+      "promptHints": [
+        "Check every application of union bounds, Cauchy-Schwarz, Chernoff/Hoeffding, or Jensen's inequality for unstated hypotheses.",
+        "Flag hand-waved steps ('clearly', 'trivially', 'by symmetry') where non-trivial conditions are required."
+      ]
+    },
+    {
+      "id": "theory-quantifiers",
+      "title": "Quantifier Order & Parameter Dependencies",
+      "description": "Inspect universal/existential quantifier ordering and whether claimed constants silently depend on problem dimensions or failure probabilities.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.5,
+      "promptHints": [
+        "Check for subtle swaps between 'for all x there exists delta' and 'there exists delta for all x'.",
+        "Inspect O(.) / Omega(.) notation for hidden dependence on d, epsilon, or log factors."
+      ]
+    },
+    {
+      "id": "theory-boundary-cases",
+      "title": "Boundary, Degenerate & Edge Cases",
+      "description": "Test definitions and theorems on boundary inputs (n=0,1, zero variance, singular matrices, disconnected graphs, ties).",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Check division-by-zero risks, non-strict vs strict inequalities, and empty-set edge cases."
+      ]
+    },
+    {
+      "id": "theory-reductions",
+      "title": "Reduction Soundness & Complexity Accounting",
+      "description": "Verify polynomial-time / approximation-preserving reductions and exact runtime/space/query complexity bounds.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.4,
+      "promptHints": [
+        "Verify both completeness and soundness directions of hardness reductions and check bit-complexity of arithmetic."
+      ]
+    },
+    {
+      "id": "theory-notation",
+      "title": "Notation & Definition Consistency",
+      "description": "Ensure symbols, norms, indexing (0-based vs 1-based), and definitions remain consistent from preliminaries through appendix proofs.",
+      "defaultSeverity": "MINOR",
+      "weight": 1.0,
+      "promptHints": [
+        "Flag overloaded symbols or definitions restated inconsistently between main text and appendix."
+      ]
+    }
+  ]
+}

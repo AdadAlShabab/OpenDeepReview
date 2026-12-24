@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Editorial typography & clean document rendering */
+.odr-prose {
+  line-height: 1.65;
+  font-size: 0.9375rem;
+}
+
+.odr-prose h1,
+.odr-prose h2,
+.odr-prose h3,
+.odr-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.odr-prose h1 { font-size: 1.375rem; }
+.odr-prose h2 { font-size: 1.15rem; }
+.odr-prose h3 { font-size: 1rem; }
+
+.odr-prose p {
+  margin-bottom: 0.75em;
+}
+
+.odr-prose ul,
+.odr-prose ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.75em;
+  list-style-position: outside;
+}
+
+.odr-prose ul { list-style-type: disc; }
+.odr-prose ol { list-style-type: decimal; }
+
+.odr-prose pre,
+.odr-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+}
+
+.odr-prose pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(120, 113, 108, 0.1);
+  margin-bottom: 0.75rem;
+}
+
+.odr-prose blockquote {
+  border-left: 3px solid rgb(168 162 158);
+  padding-left: 0.875rem;
+  color: rgb(87 83 78);
+  margin: 0.75rem 0;
+}
+
+.dark .odr-prose blockquote {
+  border-left-color: rgb(71 85 105);
+  color: rgb(148 163 184);
+}
+
+.odr-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+}
+
+.odr-prose th,
+.odr-prose td {
+  border: 1px solid rgba(120, 113, 108, 0.25);
+  padding: 0.375rem 0.625rem;
+  text-align: left;
+}
+
+.odr-prose th {
+  background: rgba(120, 113, 108, 0.08);
+  font-weight: 600;
+}
+
+/* PDF.js v5 TextLayer alignment */
+.odr-pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  opacity: 0.28;
+}
+
+.odr-pdf-text-layer span,
+.odr-pdf-text-layer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.odr-pdf-text-layer ::selection {
+  background: rgba(37, 99, 235, 0.35);
+}
+
+@keyframes odr-pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.65); }
+  50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.2); }
+}
+
+.odr-highlight-active {
+  animation: odr-pulse-ring 1.4s ease-in-out 2;
+}

@@ -1,0 +1,61 @@
+{
+  "id": "corporate-deck",
+  "family": "corporate",
+  "name": "Corporate Pitch & Board Decks (PPTX / Slides)",
+  "description": "Evaluates executive and investor slide decks for narrative coherence, slide-vs-speaker-note consistency, cherry-picked baselines, unit economics completeness, and visual clarity.",
+  "personaSystemPrompt": "You are an experienced board advisor and institutional diligence partner reviewing presentation decks. Check whether slide headlines, charts, tables, and speaker notes tell a consistent, substantiated story.",
+  "defaultScoutKind": "corporate",
+  "checklistModeSupported": true,
+  "criteria": [
+    {
+      "id": "deck-narrative",
+      "title": "Narrative Logic & Headline-to-Evidence Alignment",
+      "description": "Verify that each slide's action title is directly proven by the chart, table, or bullets on that slide and advances the executive story.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.4,
+      "promptHints": [
+        "Flag generic topic titles instead of insight headlines, or headlines that overclaim relative to slide data."
+      ]
+    },
+    {
+      "id": "deck-consistency",
+      "title": "Slide-vs-Notes & Cross-Slide Metric Consistency",
+      "description": "Reconcile numbers, dates, customer counts, and definitions across slides, charts, and speaker notes.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.5,
+      "promptHints": [
+        "Compare ARR, growth rates, headcount, and runway numbers cited in speaker notes against slide tables and charts."
+      ]
+    },
+    {
+      "id": "deck-baselines-tam",
+      "title": "Cherry-Picked Baselines & Market Sizing Realism",
+      "description": "Check competitive matrices, benchmark axes, truncated chart baselines, and top-down vs bottom-up TAM/SAM/SOM assumptions.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Flag unsubstantiated '10x better' claims, missing strong incumbents in competitive grids, or top-down-only market sizing."
+      ]
+    },
+    {
+      "id": "deck-risks-economics",
+      "title": "Unit Economics & Missing Risk Disclosures",
+      "description": "Check whether gross margin, CAC/LTV, churn, capital requirements, and key execution risks are candidly addressed.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.2,
+      "promptHints": [
+        "Identify missing downside risks, regulatory hurdles, or conflated bookings vs recognized revenue."
+      ]
+    },
+    {
+      "id": "deck-clarity",
+      "title": "Slide Density & Readability",
+      "description": "Flag overcrowded text walls, missing axis units/denominators, or unclear chart legends.",
+      "defaultSeverity": "SUGGESTION",
+      "weight": 0.8,
+      "promptHints": [
+        "Recommend splitting dense multi-topic slides or adding missing chart sample sizes and timeframes."
+      ]
+    }
+  ]
+}

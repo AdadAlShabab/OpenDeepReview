@@ -1,0 +1,61 @@
+{
+  "id": "corporate-rfc",
+  "family": "corporate",
+  "name": "Engineering RFCs, Design Docs & PRDs",
+  "description": "Reviews technical RFCs, architecture specs, and PRDs for edge cases, failure modes, scalability bottlenecks, security/authz gaps, rollout/rollback safety, and observability.",
+  "personaSystemPrompt": "You are a principal software architect and production reliability reviewer. Stress-test architectural assumptions, concurrency/failure modes, security boundaries, migration safety, and operational readiness.",
+  "defaultScoutKind": "corporate",
+  "checklistModeSupported": true,
+  "criteria": [
+    {
+      "id": "rfc-failure-modes",
+      "title": "Failure Modes, Edge Cases & Consistency",
+      "description": "Examine partial failures, retries/idempotency, race conditions, backpressure, clock skew, and split-brain scenarios.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.5,
+      "promptHints": [
+        "Trace what happens when downstream dependencies time out, return 429/503, or deliver duplicate/out-of-order events."
+      ]
+    },
+    {
+      "id": "rfc-scalability",
+      "title": "Scalability, Quotas & Cost Envelope",
+      "description": "Verify throughput, p99 latency, memory/storage growth, fan-out amplification, and cost estimates at 10x target load.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Check back-of-the-envelope capacity math for QPS, payload sizes, index cardinality, and rate limits."
+      ]
+    },
+    {
+      "id": "rfc-security",
+      "title": "Security, AuthZ, Privacy & Threat Model",
+      "description": "Audit authentication/authorization boundaries, tenant isolation, SSRF/XSS/injection surfaces, secret handling, and PII retention.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.5,
+      "promptHints": [
+        "Identify missing authorization checks, unvalidated external URLs, or sensitive data written to logs/caches."
+      ]
+    },
+    {
+      "id": "rfc-rollout",
+      "title": "Rollout, Schema Migration & Rollback Safety",
+      "description": "Verify backward/forward compatibility during phased rollouts, zero-downtime DB migrations, feature flags, and clean rollback paths.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.2,
+      "promptHints": [
+        "Flag destructive schema changes or irreversible state transitions without dual-write/backfill verification."
+      ]
+    },
+    {
+      "id": "rfc-observability",
+      "title": "Observability, SLOs & Unstated Dependencies",
+      "description": "Check SLIs/SLOs, alerting thresholds, runbooks, and explicit ownership of cross-team dependencies.",
+      "defaultSeverity": "MINOR",
+      "weight": 1.0,
+      "promptHints": [
+        "Check whether success metrics and rollback triggers are quantified rather than qualitative."
+      ]
+    }
+  ]
+}

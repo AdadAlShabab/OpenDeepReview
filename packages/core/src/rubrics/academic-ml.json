@@ -1,0 +1,85 @@
+{
+  "id": "academic-ml",
+  "family": "academic",
+  "name": "Academic ML & AI (NeurIPS / ICML / ICLR)",
+  "description": "Evaluates machine learning and AI manuscripts for claims-vs-evidence alignment, experimental rigor, ablations, baselines, leakage, reproducibility, limitations, and citation integrity.",
+  "personaSystemPrompt": "You are an expert machine learning conference area chair and reviewer (NeurIPS/ICML/ICLR standard). Provide rigorous, constructive, evidence-backed critique grounded strictly in verbatim excerpts without assigning a numerical score or accept/reject decision.",
+  "defaultScoutKind": "academic",
+  "checklistModeSupported": true,
+  "criteria": [
+    {
+      "id": "ml-claims-evidence",
+      "title": "Claims vs. Empirical Evidence",
+      "description": "Verify that headline claims in the abstract, introduction, and conclusion are directly substantiated by tables, figures, and proofs without overstatement.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.5,
+      "promptHints": [
+        "Compare bold claims in Abstract/Intro against actual experimental scope, datasets, and error bars.",
+        "Flag cherry-picked metrics or generalizations from narrow toy benchmarks to universal properties."
+      ]
+    },
+    {
+      "id": "ml-ablations",
+      "title": "Ablations & Component Attribution",
+      "description": "Check whether proposed architectural modules, losses, or training tricks are isolated via controlled ablation studies.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Identify multi-component methods where only the combined model is evaluated.",
+        "Verify hyperparameter budgets and compute parity across ablated variants."
+      ]
+    },
+    {
+      "id": "ml-baselines",
+      "title": "Fair & Up-to-Date Baselines",
+      "description": "Assess whether baselines represent strong, recent state-of-the-art methods tuned fairly under matching data, compute, and context budgets.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.3,
+      "promptHints": [
+        "Check if baseline numbers are copied from prior papers with incompatible splits or budgets.",
+        "Flag missing strong recent baselines or trivial strawman comparisons."
+      ]
+    },
+    {
+      "id": "ml-leakage-eval",
+      "title": "Data Leakage & Evaluation Hygiene",
+      "description": "Inspect train/validation/test splits, pretraining contamination risks, seed variance, and statistical significance reporting.",
+      "defaultSeverity": "CRITICAL",
+      "weight": 1.4,
+      "promptHints": [
+        "Look for tuning on test sets, overlapping benchmark contamination, or single-seed comparisons within noise.",
+        "Check whether standard deviations, confidence intervals, or multi-seed runs are reported."
+      ]
+    },
+    {
+      "id": "ml-reproducibility",
+      "title": "Reproducibility, Compute & Hyperparameters",
+      "description": "Evaluate whether hyperparameters, dataset preprocessing, hardware budget, and algorithmic details suffice to reproduce results.",
+      "defaultSeverity": "MINOR",
+      "weight": 1.0,
+      "promptHints": [
+        "Check for missing learning rates, prompt templates, stopping criteria, or proprietary/unavailable data dependencies."
+      ]
+    },
+    {
+      "id": "ml-limitations-ethics",
+      "title": "Limitations, Failure Modes & Societal Impact",
+      "description": "Check whether failure modes, compute/latency overhead, boundary conditions, and dual-use/bias risks are candidly discussed.",
+      "defaultSeverity": "MINOR",
+      "weight": 0.9,
+      "promptHints": [
+        "Flag missing failure-case analysis or omitted inference/memory cost regressions."
+      ]
+    },
+    {
+      "id": "ml-citations",
+      "title": "Citation Accuracy & Prior-Work Attribution",
+      "description": "Verify that cited works exist, bibliographic metadata is accurate, and prior work is characterized faithfully.",
+      "defaultSeverity": "MAJOR",
+      "weight": 1.1,
+      "promptHints": [
+        "Flag misrepresented claims attributed to cited papers or missing foundational prior art."
+      ]
+    }
+  ]
+}
